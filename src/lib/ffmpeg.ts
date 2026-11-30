@@ -76,10 +76,6 @@ async function getEngine(onProgress?: (stage: string) => void): Promise<FFmpegIn
   }
 }
 
-export function isEngineLoaded(): boolean {
-  return Boolean(engine);
-}
-
 export async function resetEngine(): Promise<void> {
   if (engine) {
     try {
@@ -510,32 +506,4 @@ function buildWebpArgs(
     duration.toFixed(4),
     outputName,
   ];
-}
-
-export async function exportSticker(
-  project: Project,
-  onProgress: (progress: ExportProgress) => void,
-  signal?: AbortSignal,
-): Promise<{ mp4: RenderResult; mp3: RenderResult | null }> {
-  if (!project.videoBlob) throw new Error('El proyecto no tiene video.');
-  const mp4 = await renderExport({
-    project,
-    videoBlob: project.videoBlob,
-    audioBlob: project.audioBlob,
-    format: 'mp4',
-    onProgress,
-    signal,
-  });
-  const plan = buildAudioPlan(project);
-  if (!plan) return { mp4, mp3: null };
-  const mp3 = await renderExport({
-    project,
-    videoBlob: project.videoBlob,
-    audioBlob: project.audioBlob,
-    format: 'mp3',
-    onProgress: (progress) =>
-      onProgress({ ...progress, stage: `Audio: ${progress.stage.toLowerCase()}` }),
-    signal,
-  });
-  return { mp4, mp3 };
 }

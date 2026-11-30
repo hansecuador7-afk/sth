@@ -67,21 +67,6 @@ export interface ProjectSummary {
 
 export interface StoredProject extends Omit<Project, 'videoBlob' | 'audioBlob'> {}
 
-export interface MediaBundle {
-  video?: Blob;
-  audio?: Blob;
-}
-
-export interface ExportResult {
-  format: ExportFormat;
-  blob: Blob;
-  url: string;
-  mime: string;
-  fileName: string;
-  size: number;
-  warning: string | null;
-}
-
 export interface AudioPlan {
   kind: Exclude<AudioKind, 'none'>;
   volume: number;

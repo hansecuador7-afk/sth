@@ -45,7 +45,6 @@ import { useStickerPlayback } from '../hooks/useStickerPlayback';
 import { useToast } from '../state/ToastContext';
 import { StickerStage, Transport } from '../components/StickerPlayer';
 import { Timeline } from '../components/Timeline';
-import { Brand } from '../components/AppChrome';
 import type {
   AudioKind,
   AudioSettings,
@@ -1087,17 +1086,4 @@ function formatBytesLabel(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-export function MissingProject() {
-  return (
-    <div className="not-found">
-      <Brand compact />
-      <img src="./icons/icon-192.png" alt="" width={110} height={110} />
-      <h1>Proyecto no encontrado</h1>
-      <Link to="/projects" className="btn btn-secondary">
-        Volver a mis proyectos
-      </Link>
-    </div>
-  );
 }

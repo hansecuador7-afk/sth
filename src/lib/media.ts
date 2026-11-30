@@ -309,7 +309,3 @@ export async function probeVideoAsAudio(file: File): Promise<AudioAsset> {
     URL.revokeObjectURL(url);
   }
 }
-
-export function estimateStickerFrames(duration: number): number {
-  return Math.max(1, Math.round(duration * 15));
-}

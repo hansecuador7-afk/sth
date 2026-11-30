@@ -1,6 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { DB_NAME, DB_VERSION } from './constants';
-import type { MediaBundle, Project, ProjectSummary, StoredProject } from '../types/project';
+import type { Project, ProjectSummary, StoredProject } from '../types/project';
 
 interface StHDB extends DBSchema {
   projects: {
@@ -74,11 +74,6 @@ export async function saveProject(project: Project): Promise<void> {
   await db.put('projects', toStored(project));
 }
 
-export async function saveProjectMeta(project: Project): Promise<void> {
-  const db = await getDatabase();
-  await db.put('projects', toStored(project));
-}
-
 export async function saveVideoBlob(id: string, blob: Blob): Promise<void> {
   const db = await getDatabase();
   await db.put('videos', blob, id);
@@ -91,14 +86,6 @@ export async function saveAudioBlob(id: string, blob: Blob | null): Promise<void
   } else {
     await db.delete('audios', id);
   }
-}
-
-export async function saveMedia(id: string, bundle: MediaBundle): Promise<void> {
-  const db = await getDatabase();
-  const tasks: Promise<unknown>[] = [];
-  if (bundle.video) tasks.push(db.put('videos', bundle.video, id));
-  if (bundle.audio) tasks.push(db.put('audios', bundle.audio, id));
-  await Promise.all(tasks);
 }
 
 export async function deleteProjectById(id: string): Promise<void> {

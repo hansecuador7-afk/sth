@@ -87,20 +87,6 @@ export function resamplePeaks(peaks: number[] | null, count: number): number[] {
   return result;
 }
 
-export function peaksFromFakeSeed(seed: string, count = 80): number[] {
-  let hash = 0;
-  for (let index = 0; index < seed.length; index += 1) {
-    hash = (hash * 31 + seed.charCodeAt(index)) | 0;
-  }
-  const peaks: number[] = [];
-  for (let index = 0; index < count; index += 1) {
-    const wave = Math.abs(Math.sin((index + Math.abs(hash) % 17) * 0.47));
-    const wave2 = Math.abs(Math.sin((index + 11) * 0.19));
-    peaks.push(0.18 + wave * 0.42 + wave2 * 0.22);
-  }
-  return peaks;
-}
-
 export async function playCroak(): Promise<void> {
   const AudioContextClass =
     window.AudioContext ??

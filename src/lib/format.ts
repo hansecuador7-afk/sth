@@ -81,12 +81,6 @@ export function uid(): string {
   return `sth-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
-export function mimeFromFormat(format: 'mp4' | 'webp' | 'mp3'): string {
-  if (format === 'mp4') return 'video/mp4';
-  if (format === 'webp') return 'image/webp';
-  return 'audio/mpeg';
-}
-
 export function extensionFromFormat(format: 'mp4' | 'webp' | 'mp3'): string {
   if (format === 'mp4') return 'mp4';
   if (format === 'webp') return 'webp';
