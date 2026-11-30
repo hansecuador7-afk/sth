@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sapo StH con audífonos">
+  <defs>
+    <linearGradient id="bg" x1="54" y1="20" x2="460" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d2c1c"/>
+      <stop offset="0.52" stop-color="#07170f"/>
+      <stop offset="1" stop-color="#030b07"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="140" y1="118" x2="382" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6ff96"/>
+      <stop offset="0.42" stop-color="#a6f781"/>
+      <stop offset="1" stop-color="#25d47c"/>
+    </linearGradient>
+    <linearGradient id="band" x1="80" y1="90" x2="432" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2c5940"/>
+      <stop offset="0.48" stop-color="#0b2417"/>
+      <stop offset="1" stop-color="#214a34"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(256 250) rotate(90) scale(224)">
+      <stop stop-color="#4ef2a0" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#4ef2a0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity="0.38"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="244" r="216" fill="url(#halo)"/>
+
+  <!-- sutiles puntos de textura -->
+  <g fill="#d9ffe5" opacity="0.10">
+    <circle cx="78" cy="108" r="3"/><circle cx="104" cy="86" r="2"/><circle cx="438" cy="132" r="3"/>
+    <circle cx="458" cy="112" r="2"/><circle cx="64" cy="352" r="2"/><circle cx="452" cy="384" r="2"/>
+    <circle cx="118" cy="454" r="3"/><circle cx="402" cy="458" r="2"/>
+  </g>
+
+  <!-- diadema detrás de la cabeza -->
+  <path d="M96 292C96 154 162 82 256 82s160 72 160 210" fill="none" stroke="url(#band)" stroke-width="36" stroke-linecap="round"/>
+  <path d="M114 274c2-104 62-164 142-164s140 60 142 164" fill="none" stroke="#9df9b5" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- cabeza del sapo -->
+  <path d="M78 300c0-62 10-102 26-132 16-50 54-74 94-56 28 12 46 38 53 62 3 10 7 10 10 0 7-24 25-50 53-62 40-18 78 6 94 56 16 30 26 70 26 132 0 74-78 126-178 126S78 374 78 300Z" fill="url(#skin)" filter="url(#shadow)"/>
+
+  <!-- brillo superior -->
+  <path d="M132 230c10-60 46-92 88-104" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- ojos -->
+  <circle cx="170" cy="188" r="36" fill="#062015"/>
+  <circle cx="342" cy="188" r="36" fill="#062015"/>
+  <circle cx="160" cy="176" r="11" fill="#f4fff8"/>
+  <circle cx="332" cy="176" r="11" fill="#f4fff8"/>
+  <circle cx="181" cy="202" r="5" fill="#f4fff8" opacity="0.62"/>
+  <circle cx="353" cy="202" r="5" fill="#f4fff8" opacity="0.62"/>
+
+  <!-- narinas -->
+  <ellipse cx="232" cy="258" rx="6" ry="8" fill="#0a2b1b" opacity="0.68"/>
+  <ellipse cx="280" cy="258" rx="6" ry="8" fill="#0a2b1b" opacity="0.68"/>
+
+  <!-- sonrisa -->
+  <path d="M188 312c24 38 112 38 136 0" fill="none" stroke="#062015" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- auriculares -->
+  <g filter="url(#shadow)">
+    <rect x="54" y="220" width="58" height="116" rx="29" fill="url(#band)"/>
+    <rect x="400" y="220" width="58" height="116" rx="29" fill="url(#band)"/>
+    <rect x="67" y="238" width="32" height="80" rx="16" fill="#b9ff66"/>
+    <rect x="413" y="238" width="32" height="80" rx="16" fill="#b9ff66"/>
+    <rect x="76" y="256" width="14" height="44" rx="7" fill="#e6ff96" opacity="0.7"/>
+    <rect x="422" y="256" width="14" height="44" rx="7" fill="#e6ff96" opacity="0.7"/>
+  </g>
+
+  <!-- ondas de sonido -->
+  <g fill="none" stroke="#b9ff66" stroke-linecap="round" opacity="0.9">
+    <path d="M420 366c22 14 22 42 0 56" stroke-width="8"/>
+    <path d="M438 350c38 26 38 72 0 98" stroke-width="6" opacity="0.55"/>
+  </g>
+</svg>

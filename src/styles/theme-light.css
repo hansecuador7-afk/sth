@@ -1,0 +1,870 @@
+/* ---------------------------------------------------------------------------
+   Tema claro
+   El encabezado y el estudio conservan su vidrio verde oscuro: da contraste a
+   la marca y mantiene legibles la hora y los iconos del iPhone en modo PWA.
+   --------------------------------------------------------------------------- */
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f1f6ee;
+  --bg-soft: #e9f1e5;
+  --bg-deep: #dfeadb;
+  --panel: #ffffff;
+  --panel-2: #f7faf4;
+  --panel-3: #e4eee0;
+
+  --text: #0a1b11;
+  --text-soft: #1f3a29;
+  --muted: #52675a;
+  --dim: #64776b;
+
+  --line: rgba(12, 50, 26, 0.11);
+  --line-strong: rgba(12, 50, 26, 0.18);
+  --line-bright: rgba(48, 130, 24, 0.38);
+
+  --lime: #2f7d16;
+  --lime-soft: #4f992c;
+  --lime-deep: #22620f;
+  --mint: #0b7a4e;
+  --emerald: #0d7f4b;
+  --teal: #0c6b50;
+  --amber: #8a5a05;
+  --red: #a92a24;
+  --blue: #1b5a93;
+
+  --grad-panel: linear-gradient(180deg, #ffffff 0%, #fbfdf9 100%);
+
+  --shadow-sm: 0 2px 10px rgba(16, 45, 26, 0.07);
+  --shadow-md: 0 16px 38px -24px rgba(16, 45, 26, 0.3);
+  --shadow-lg: 0 32px 80px -38px rgba(16, 45, 26, 0.34);
+  --shadow-lime: 0 16px 40px -16px rgba(92, 180, 48, 0.4);
+}
+
+[data-theme='light'] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme='light'] body::before {
+  background:
+    radial-gradient(ellipse 70% 50% at 18% -8%, rgba(94, 205, 126, 0.24), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 92% 2%, rgba(185, 255, 102, 0.28), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 108%, rgba(72, 178, 118, 0.14), transparent 68%),
+    var(--bg);
+}
+
+[data-theme='light'] body::after {
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+}
+
+[data-theme='light'] ::selection {
+  background: rgba(90, 190, 48, 0.24);
+  color: var(--text);
+}
+
+[data-theme='light'] .boot-screen {
+  background: #050e09;
+  color: #b9ff66;
+}
+
+[data-theme='light'] .boot-mark {
+  border-color: rgba(185, 255, 102, 0.2);
+  border-top-color: #b9ff66;
+}
+
+/* ------------------------------- Encabezados ------------------------------- */
+
+[data-theme='light'] .app-header,
+[data-theme='light'] .studio-header {
+  --text: #effff7;
+  --text-soft: #c7e2d5;
+  --muted: #96b3a5;
+  --dim: #8fae9f;
+  --line: rgba(220, 255, 235, 0.12);
+  --line-strong: rgba(220, 255, 235, 0.2);
+  --lime: #b9ff66;
+  --mint: #58f2a4;
+
+  background: rgba(5, 14, 9, 0.88);
+  border-bottom-color: rgba(220, 255, 235, 0.09);
+}
+
+[data-theme='light'] .app-header .brand {
+  color: #effff7;
+}
+
+[data-theme='light'] .app-header .brand-name span {
+  color: #b9ff66;
+}
+
+[data-theme='light'] .app-header .brand-tag {
+  color: #8fae9f;
+  border-color: rgba(220, 255, 235, 0.12);
+}
+
+[data-theme='light'] .app-header .install-chip,
+[data-theme='light'] .app-header .icon-btn {
+  color: #dff7ea;
+  border-color: rgba(220, 255, 235, 0.14);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+[data-theme='light'] .app-header .install-chip:hover,
+[data-theme='light'] .app-header .icon-btn:hover:not(:disabled) {
+  color: #ffffff;
+  border-color: rgba(220, 255, 235, 0.26);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='light'] .app-header .icon-btn.is-active {
+  color: #b9ff66;
+  border-color: rgba(185, 255, 102, 0.3);
+  background: rgba(185, 255, 102, 0.1);
+}
+
+[data-theme='light'] .theme-toggle svg {
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+[data-theme='light'] .theme-toggle:hover svg {
+  transform: rotate(18deg);
+}
+
+/* --------------------------------- Botones --------------------------------- */
+
+[data-theme='light'] .btn-secondary {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(12, 40, 22, 0.06);
+}
+
+[data-theme='light'] .btn-secondary:hover:not(:disabled) {
+  border-color: rgba(12, 50, 26, 0.28);
+  background: #f6faf3;
+}
+
+[data-theme='light'] .btn-ghost {
+  color: var(--text-soft);
+}
+
+[data-theme='light'] .btn-ghost:hover:not(:disabled) {
+  background: rgba(12, 50, 26, 0.06);
+}
+
+[data-theme='light'] .btn-lime-soft {
+  color: var(--lime);
+  border-color: rgba(58, 138, 28, 0.24);
+  background: rgba(80, 170, 45, 0.09);
+}
+
+[data-theme='light'] .btn-danger {
+  color: #93261f;
+  border-color: rgba(169, 42, 36, 0.24);
+  background: #fff4f2;
+}
+
+[data-theme='light'] .icon-btn {
+  color: var(--text-soft);
+  border-color: var(--line);
+  background: #ffffff;
+}
+
+[data-theme='light'] .icon-btn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: #f4f8f1;
+}
+
+[data-theme='light'] .icon-btn.is-active {
+  color: var(--lime);
+  border-color: rgba(58, 138, 28, 0.28);
+  background: rgba(80, 170, 45, 0.09);
+}
+
+/* ------------------------------- Navegación -------------------------------- */
+
+[data-theme='light'] .bottom-nav {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 24px 60px -24px rgba(12, 40, 22, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .nav-create {
+  box-shadow:
+    0 14px 30px -10px rgba(92, 180, 48, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .nav-link.active {
+  color: var(--lime);
+}
+
+[data-theme='light'] .nav-link.active::after {
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(47, 125, 22, 0.35);
+}
+
+[data-theme='light'] .site-footer {
+  color: var(--dim);
+}
+
+[data-theme='light'] .site-footer button {
+  color: var(--dim);
+}
+
+[data-theme='light'] .site-footer button:hover {
+  color: var(--text-soft);
+}
+
+/* ---------------------------------- Cards ---------------------------------- */
+
+[data-theme='light'] .card {
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .chip {
+  border-color: var(--line);
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme='light'] .chip-lime {
+  border-color: rgba(58, 138, 28, 0.24);
+  color: var(--lime);
+  background: rgba(80, 170, 45, 0.09);
+}
+
+[data-theme='light'] .chip-amber {
+  border-color: rgba(138, 90, 5, 0.22);
+  color: var(--amber);
+  background: rgba(255, 190, 70, 0.12);
+}
+
+[data-theme='light'] .chip-red {
+  border-color: rgba(169, 42, 36, 0.2);
+  color: var(--red);
+  background: rgba(255, 100, 90, 0.09);
+}
+
+[data-theme='light'] .chip-neutral {
+  color: var(--muted);
+}
+
+/* -------------------------------- Formularios ------------------------------- */
+
+[data-theme='light'] .input {
+  border-color: var(--line-strong);
+  background: #ffffff;
+}
+
+[data-theme='light'] .input:focus {
+  border-color: rgba(58, 138, 28, 0.5);
+  box-shadow: 0 0 0 3px rgba(80, 170, 45, 0.12);
+}
+
+[data-theme='light'] .range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--lime) 0%,
+    var(--lime) var(--range-fill),
+    rgba(12, 50, 26, 0.14) var(--range-fill),
+    rgba(12, 50, 26, 0.14) 100%
+  );
+}
+
+[data-theme='light'] .range::-webkit-slider-thumb {
+  border-color: #ffffff;
+  background: #5cae2e;
+  box-shadow:
+    0 0 0 1px rgba(46, 120, 18, 0.4),
+    0 4px 12px rgba(12, 40, 22, 0.25);
+}
+
+[data-theme='light'] .range::-moz-range-track {
+  background: rgba(12, 50, 26, 0.14);
+}
+
+[data-theme='light'] .range::-moz-range-thumb {
+  border-color: #ffffff;
+  background: #5cae2e;
+}
+
+[data-theme='light'] .segmented {
+  border-color: var(--line);
+  background: #eef4ea;
+}
+
+[data-theme='light'] .segmented-item.active {
+  color: #173607;
+  background: #c9f58e;
+  box-shadow: 0 6px 16px -10px rgba(50, 120, 20, 0.4);
+}
+
+[data-theme='light'] .switch-track {
+  border-color: var(--line-strong);
+  background: rgba(12, 50, 26, 0.12);
+}
+
+[data-theme='light'] .switch-track::after {
+  background: #ffffff;
+}
+
+[data-theme='light'] .switch[aria-checked='true'] .switch-track {
+  border-color: rgba(58, 138, 28, 0.3);
+  background: rgba(80, 170, 45, 0.22);
+}
+
+[data-theme='light'] .switch[aria-checked='true'] .switch-track::after {
+  background: #4c9d25;
+}
+
+/* ---------------------------------- Stage ---------------------------------- */
+
+[data-theme='light'] .glass-chip svg {
+  color: #b9ff66;
+}
+
+[data-theme='light'] .glass-chip.is-off {
+  color: #c7e2d5;
+}
+
+[data-theme='light'] .transport-btn {
+  border-color: var(--line);
+  color: var(--text-soft);
+  background: #ffffff;
+}
+
+[data-theme='light'] .transport-btn:hover {
+  color: var(--text);
+  background: #f4f8f1;
+}
+
+/* --------------------------------- Timeline -------------------------------- */
+
+[data-theme='light'] .timeline-card {
+  background: var(--panel);
+}
+
+[data-theme='light'] .timeline-tool {
+  border-color: var(--line);
+  color: var(--muted);
+  background: #ffffff;
+}
+
+[data-theme='light'] .timeline-tool:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: #f4f8f1;
+}
+
+[data-theme='light'] .timeline-track {
+  --lime: #b9ff66;
+  --mint: #58f2a4;
+}
+
+[data-theme='light'] .timeline-audio-frame {
+  border-color: rgba(12, 100, 60, 0.18);
+  background: rgba(88, 242, 164, 0.06);
+}
+
+[data-theme='light'] .timeline-audio-label {
+  color: var(--text-soft);
+  text-shadow: none;
+}
+
+[data-theme='light'] .timeline-offset {
+  color: #05130b;
+  background: #b9ff66;
+}
+
+[data-theme='light'] .timeline-legend {
+  color: var(--dim);
+}
+
+[data-theme='light'] .audio-editor {
+  border-color: var(--line);
+  background: #f7faf4;
+}
+
+[data-theme='light'] .audio-wave-wrap {
+  background: rgba(11, 122, 78, 0.06);
+  color: rgba(11, 122, 78, 0.46);
+}
+
+[data-theme='light'] .audio-wave-selection {
+  background: rgba(11, 122, 78, 0.12);
+  border-color: var(--mint);
+}
+
+/* ---------------------------------- Sheet ---------------------------------- */
+
+[data-theme='light'] .sheet-backdrop {
+  background: rgba(9, 26, 16, 0.4);
+}
+
+[data-theme='light'] .sheet-panel {
+  border-color: var(--line-strong);
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(80, 200, 120, 0.1), transparent 70%),
+    #fbfdf9;
+  box-shadow: 0 -30px 80px rgba(12, 40, 22, 0.22);
+}
+
+[data-theme='light'] .sheet-handle {
+  background: rgba(12, 50, 26, 0.2);
+}
+
+[data-theme='light'] .sheet-close {
+  border-color: var(--line);
+  color: var(--muted);
+  background: #ffffff;
+}
+
+[data-theme='light'] .sheet-close:hover {
+  color: var(--text);
+  background: #f2f7ee;
+}
+
+[data-theme='light'] .sheet-foot {
+  background: linear-gradient(to top, #fbfdf9 70%, transparent);
+}
+
+/* ---------------------------------- Toast ---------------------------------- */
+
+[data-theme='light'] .toast {
+  border-color: var(--line-strong);
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 24px 50px -24px rgba(12, 40, 22, 0.35);
+}
+
+[data-theme='light'] .toast-icon {
+  color: var(--lime);
+  background: rgba(80, 170, 45, 0.12);
+}
+
+[data-theme='light'] .toast-error {
+  border-color: rgba(169, 42, 36, 0.22);
+}
+
+[data-theme='light'] .toast-error .toast-icon {
+  color: var(--red);
+  background: rgba(169, 42, 36, 0.09);
+}
+
+/* --------------------------------- Notices --------------------------------- */
+
+[data-theme='light'] .notice {
+  border-color: var(--line);
+  color: var(--muted);
+  background: #f6faf3;
+}
+
+[data-theme='light'] .notice-lime {
+  border-color: rgba(58, 138, 28, 0.18);
+  background: rgba(80, 170, 45, 0.08);
+}
+
+[data-theme='light'] .notice-amber {
+  border-color: rgba(138, 90, 5, 0.18);
+  background: rgba(255, 190, 70, 0.1);
+}
+
+[data-theme='light'] .notice-red {
+  border-color: rgba(169, 42, 36, 0.18);
+  background: rgba(255, 100, 90, 0.07);
+}
+
+[data-theme='light'] .progress {
+  background: rgba(12, 50, 26, 0.1);
+}
+
+[data-theme='light'] .spinner {
+  border-color: rgba(12, 50, 26, 0.16);
+  border-top-color: currentColor;
+}
+
+[data-theme='light'] .empty-state {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+/* ---------------------------------- Home ----------------------------------- */
+
+[data-theme='light'] .hero-title em {
+  background: linear-gradient(135deg, #2c7c15 0%, #0b7a48 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='light'] .hero-glow {
+  background: radial-gradient(circle, rgba(70, 200, 120, 0.26), transparent 65%);
+}
+
+[data-theme='light'] .hero-ring {
+  border-color: rgba(46, 120, 24, 0.18);
+}
+
+[data-theme='light'] .hero-ring.ring-2 {
+  border-color: rgba(11, 122, 78, 0.18);
+}
+
+[data-theme='light'] .hero-frog {
+  box-shadow:
+    0 40px 80px -34px rgba(16, 45, 26, 0.45),
+    0 0 0 1px rgba(12, 50, 26, 0.1),
+    0 0 90px -22px rgba(74, 200, 130, 0.35);
+}
+
+[data-theme='light'] .hero-chat {
+  border-color: rgba(220, 255, 235, 0.2);
+  background: rgba(5, 20, 11, 0.9);
+}
+
+[data-theme='light'] .hero-chat span {
+  color: #9fcbb4;
+}
+
+[data-theme='light'] .hero-chat p {
+  color: #f0fff7;
+}
+
+[data-theme='light'] .hero-sound {
+  border-color: rgba(220, 255, 235, 0.2);
+  color: #f0fff7;
+  background: rgba(5, 20, 11, 0.88);
+}
+
+[data-theme='light'] .hero-sound:hover {
+  border-color: rgba(185, 255, 102, 0.42);
+}
+
+[data-theme='light'] .hero-sound-orb {
+  color: #05130b;
+  background: #b9ff66;
+}
+
+[data-theme='light'] .hero-badge {
+  border-color: rgba(185, 255, 102, 0.24);
+  color: #d9ff9d;
+  background: rgba(5, 20, 11, 0.88);
+}
+
+[data-theme='light'] .feature {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme='light'] .feature-icon {
+  border-color: rgba(58, 138, 28, 0.18);
+  color: var(--lime);
+  background: rgba(80, 170, 45, 0.09);
+}
+
+[data-theme='light'] .how-step {
+  background: var(--grad-panel), var(--panel);
+}
+
+[data-theme='light'] .recent-card {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+[data-theme='light'] .recent-card:hover {
+  border-color: var(--line-strong);
+  background: #ffffff;
+}
+
+[data-theme='light'] .recent-thumb {
+  background: var(--panel-3);
+}
+
+[data-theme='light'] .empty-state img {
+  box-shadow: var(--shadow-md);
+}
+
+/* --------------------------------- Import ---------------------------------- */
+
+[data-theme='light'] .drop-zone {
+  border-color: rgba(58, 138, 28, 0.3);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 110%, rgba(70, 190, 120, 0.14), transparent 70%),
+    rgba(255, 255, 255, 0.66);
+}
+
+[data-theme='light'] .drop-zone:hover,
+[data-theme='light'] .drop-zone.is-dragging {
+  border-color: rgba(58, 138, 28, 0.55);
+  background-color: #f9fdf6;
+}
+
+[data-theme='light'] .drop-orb {
+  border-color: rgba(58, 138, 28, 0.22);
+  color: #05130b;
+  background: var(--grad-lime);
+}
+
+[data-theme='light'] .import-status {
+  border-color: var(--line);
+  background: #ffffff;
+}
+
+[data-theme='light'] .tip {
+  border-color: var(--line);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.64);
+}
+
+/* ---------------------------------- Studio --------------------------------- */
+
+[data-theme='light'] .editor-section {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.64);
+}
+
+[data-theme='light'] .trim-summary,
+[data-theme='light'] .audio-source,
+[data-theme='light'] .audio-file-row,
+[data-theme='light'] .fit-option {
+  border-color: var(--line);
+  background: #f7faf4;
+}
+
+[data-theme='light'] .audio-source:hover {
+  border-color: var(--line-strong);
+  color: var(--text-soft);
+}
+
+[data-theme='light'] .audio-source.active,
+[data-theme='light'] .fit-option.active {
+  border-color: rgba(58, 138, 28, 0.32);
+  color: var(--text);
+  background: rgba(80, 170, 45, 0.1);
+}
+
+[data-theme='light'] .audio-source.active svg {
+  color: var(--lime);
+}
+
+[data-theme='light'] .audio-file-icon {
+  color: var(--mint);
+  background: rgba(11, 122, 78, 0.09);
+}
+
+[data-theme='light'] .sync-nudge {
+  border-color: var(--line);
+  color: var(--text-soft);
+  background: #ffffff;
+}
+
+[data-theme='light'] .sync-nudge:hover {
+  border-color: var(--line-strong);
+  background: #f2f7ee;
+}
+
+[data-theme='light'] .fit-preview {
+  background: #0a1a12;
+}
+
+[data-theme='light'] .background-swatch {
+  box-shadow: inset 0 0 0 1px rgba(12, 50, 26, 0.18);
+}
+
+[data-theme='light'] .background-swatch.active {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px rgba(80, 170, 45, 0.16);
+}
+
+[data-theme='light'] .editor-actionbar {
+  border-top-color: var(--line);
+  background: rgba(248, 251, 246, 0.9);
+}
+
+@media (min-width: 980px) {
+  [data-theme='light'] .editor-actionbar {
+    border-top-color: transparent;
+    background: transparent;
+  }
+}
+
+/* --------------------------------- Preview --------------------------------- */
+
+[data-theme='light'] .preview-stage-card {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(70, 190, 120, 0.1), transparent 70%),
+    var(--panel);
+}
+
+[data-theme='light'] .meta-item {
+  border-color: var(--line);
+  background: #f7faf4;
+}
+
+[data-theme='light'] .sync-pill {
+  border-color: rgba(11, 122, 78, 0.2);
+  color: var(--mint);
+  background: rgba(11, 122, 78, 0.07);
+}
+
+[data-theme='light'] .sync-pill.is-off {
+  border-color: var(--line);
+  color: var(--dim);
+  background: #f7faf4;
+}
+
+/* ---------------------------------- Export --------------------------------- */
+
+[data-theme='light'] .whatsapp-card {
+  border-color: rgba(58, 138, 28, 0.22);
+  background:
+    radial-gradient(ellipse 80% 100% at 100% 0%, rgba(185, 255, 102, 0.22), transparent 60%),
+    linear-gradient(140deg, rgba(120, 220, 80, 0.07), transparent 50%),
+    var(--panel);
+}
+
+[data-theme='light'] .whatsapp-card::after {
+  border-color: rgba(58, 138, 28, 0.14);
+}
+
+[data-theme='light'] .whatsapp-icon {
+  color: #05130b;
+  background: var(--grad-lime);
+}
+
+[data-theme='light'] .export-card {
+  border-color: var(--line);
+}
+
+[data-theme='light'] .export-card-icon {
+  border-color: rgba(58, 138, 28, 0.18);
+  color: var(--lime);
+  background: rgba(80, 170, 45, 0.08);
+}
+
+[data-theme='light'] .export-status {
+  border-color: var(--line-strong);
+  color: var(--dim);
+}
+
+[data-theme='light'] .export-status.ready {
+  border-color: rgba(11, 122, 78, 0.24);
+  color: var(--mint);
+  background: rgba(11, 122, 78, 0.06);
+}
+
+[data-theme='light'] .export-status.warn {
+  border-color: rgba(138, 90, 5, 0.24);
+  color: var(--amber);
+  background: rgba(255, 190, 70, 0.09);
+}
+
+[data-theme='light'] .limitations {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme='light'] .sources {
+  border-top-color: var(--line);
+  color: var(--dim);
+}
+
+[data-theme='light'] .sources a {
+  color: var(--muted);
+  text-decoration-color: rgba(12, 50, 26, 0.3);
+}
+
+[data-theme='light'] .sources a:hover {
+  color: var(--lime);
+}
+
+[data-theme='light'] .export-modal-orb {
+  color: #05130b;
+  background: var(--grad-lime);
+}
+
+[data-theme='light'] .wa-intro {
+  border-color: rgba(138, 90, 5, 0.2);
+  background: rgba(255, 190, 70, 0.1);
+  color: var(--muted);
+}
+
+[data-theme='light'] .wa-step-num {
+  border-color: rgba(58, 138, 28, 0.24);
+  color: var(--lime);
+  background: rgba(80, 170, 45, 0.08);
+}
+
+[data-theme='light'] .wa-files {
+  border-color: var(--line);
+  background: #f7faf4;
+}
+
+/* -------------------------------- Instalar ---------------------------------- */
+
+[data-theme='light'] .install-hero {
+  border-color: var(--line);
+  background: #ffffff;
+}
+
+[data-theme='light'] .install-step {
+  border-color: var(--line);
+  background: #f7faf4;
+}
+
+[data-theme='light'] .install-step-num {
+  color: #05130b;
+  background: var(--grad-lime);
+}
+
+/* -------------------------------- Proyectos --------------------------------- */
+
+[data-theme='light'] .storage-card {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.64);
+}
+
+[data-theme='light'] .project-card {
+  border-color: var(--line);
+  background: #ffffff;
+}
+
+[data-theme='light'] .project-card:hover {
+  border-color: var(--line-strong);
+}
+
+[data-theme='light'] .project-thumb {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(70, 190, 120, 0.16), transparent 60%),
+    var(--panel-3);
+}
+
+[data-theme='light'] .project-thumb-fallback {
+  color: var(--mint);
+}
+
+[data-theme='light'] .project-delete {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffd9d9;
+  background: rgba(5, 12, 8, 0.6);
+}
+
+[data-theme='light'] .project-duration {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+/* ---------------------------------- 404 ------------------------------------ */
+
+[data-theme='light'] .not-found p {
+  color: var(--muted);
+}
